@@ -313,3 +313,6 @@ public class Main {
     }
 }
 ```
+
+
+<img width="1139" height="580" alt="b2eda553-5242-48e8-b0fe-9585ed3c04d8" src="https://github.com/user-attachments/assets/aea8298b-430b-4c78-9f5d-8a3f4c428fa4" />
