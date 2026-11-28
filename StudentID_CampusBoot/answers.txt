@@ -1,0 +1,8 @@
+1. Forgetting @Retention(RetentionPolicy.RUNTIME)
+The default retention is CLASS, so the annotation is written to the .class file but is not visible to reflection. getAnnotation() would return null, so (if all four lacked it) every class would be skipped, nothing would be injected or validated, and every request would return 404. The code would still compile, which makes the bug easy to miss.
+
+2. Spring Boot equivalents
+@Component maps to @Component, @Value to @Value("${key}"), @Range to Bean Validation's @Min and @Max (or Hibernate Validator's @Range), and @Route to @GetMapping or @RequestMapping. Unlike CampusBoot, real Spring automatically resolves and injects dependencies between beans, for example through constructor injection.
+
+3. setAccessible(true)
+It is powerful because it lets a framework read, write or invoke private members, so it can inject values without public setters. It is risky because it bypasses encapsulation, which can break a class's invariants or expose sensitive data. Code that depends on private details can also fail when the class changes or when the Java module system blocks the access.
